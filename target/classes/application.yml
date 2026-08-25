@@ -1,0 +1,56 @@
+# =====================================================================
+#  Kafka Pipeline - External Configuration (Avro edition)
+# ---------------------------------------------------------------------
+#  - bootstrap-servers falls back to a system property set by the
+#    EmbeddedKafkaBroker during context initialization. This allows
+#    self-contained execution: no external Kafka cluster required.
+#  - Producer uses AvroSerializer; consumer uses ErrorHandlingDeserializer
+#    wrapping AvroDeserializer. Polymorphic routing happens via the
+#    "avro.type" Kafka header (resolved through AvroTypeRegistry).
+# =====================================================================
+
+server:
+  port: 8080
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  kafka:
+    # Dynamic fallback: populated by EmbeddedKafkaBroker at runtime.
+    bootstrap-servers: ${embedded.kafka.brokers:localhost:9092}
+
+    # --------------- PRODUCER ---------------
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: com.example.kafka.avro.AvroSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+
+    # --------------- CONSUMER ---------------
+    consumer:
+      group-id: multi-type-group
+      # We turn off auto-commit so the listener container manages offsets.
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # ErrorHandlingDeserializer wraps the actual deserializer so that
+      # deserialization failures are surfaced as a DeserializationException
+      # rather than killing the consumer thread.
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: com.example.kafka.avro.AvroDeserializer
+
+    # --------------- LISTENER ---------------
+    listener:
+      ack-mode: record
+      missing-topics-fatal: false
+
+logging:
+  level:
+    root: INFO
+    com.example.kafka: DEBUG
+    org.springframework.kafka: INFO
+    kafka: WARN
+    org.apache.kafka.clients.NetworkClient: WARN

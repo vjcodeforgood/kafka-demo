@@ -1,0 +1,13 @@
+com/example/kafka/avro/AvroSerializer.class
+com/example/kafka/avro/AvroTypeRegistry.class
+com/example/kafka/avro/AvroDeserializer.class
+com/example/kafka/consumer/DeadLetterConsumer.class
+com/example/kafka/KafkaApplication.class
+com/example/kafka/config/KafkaConfig.class
+com/example/kafka/model/PaymentEvent.class
+com/example/kafka/consumer/MultiTypeEventConsumer.class
+com/example/kafka/model/PaymentEvent$Builder.class
+com/example/kafka/producer/MultiTypeProducer.class
+com/example/kafka/model/OrderEvent.class
+com/example/kafka/KafkaApplication$EmbeddedKafkaBrokerBootstrapper.class
+com/example/kafka/model/OrderEvent$Builder.class

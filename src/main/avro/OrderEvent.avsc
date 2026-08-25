@@ -1,0 +1,10 @@
+{
+  "namespace": "com.example.kafka.model",
+  "type": "record",
+  "name": "OrderEvent",
+  "doc": "Order placed in the system. Generated as a SpecificRecord by the avro-maven-plugin.",
+  "fields": [
+    { "name": "orderId", "type": "string", "doc": "Unique identifier of the order" },
+    { "name": "amount",  "type": "double", "doc": "Total amount for the order" }
+  ]
+}

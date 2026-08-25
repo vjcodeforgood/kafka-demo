@@ -1,0 +1,10 @@
+{
+  "namespace": "com.example.kafka.model",
+  "type": "record",
+  "name": "PaymentEvent",
+  "doc": "Lifecycle status of a payment. Generated as a SpecificRecord by the avro-maven-plugin.",
+  "fields": [
+    { "name": "paymentId", "type": "string", "doc": "Unique identifier of the payment" },
+    { "name": "status",    "type": "string", "doc": "Current lifecycle status (e.g. APPROVED, DECLINED)" }
+  ]
+}
